@@ -1,0 +1,43 @@
+services:
+  db:
+    image: postgres:17.6-alpine3.21
+    restart: always
+    ports:
+      - "5432:5432"
+    env_file:
+      - .env
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U $POSTGRES_USER -d $POSTGRES_DB" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - db-data:$PGDATA
+
+  migrate:
+    build:
+      context: .
+    env_file:
+      - .env
+    command: >
+      sh -c "poetry run alembic upgrade head"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  get_data:
+    build:
+      context: .
+    command: >
+      sh -c "poetry run python -m src.scraper"
+    env_file:
+      - .env
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # print_data:
+    # ...
+
+volumes:
+  db-data:
