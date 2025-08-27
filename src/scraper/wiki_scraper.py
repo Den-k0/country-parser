@@ -22,7 +22,7 @@ class WikiCountryScraper(Scraper):
         return int(text.replace(",", "")) if text != "N/A" else None
 
     def _parse_row(self, row) -> dict:
-        """Parse an HTML table row and return a dictionary representing a country."""
+        """Parse an HTML table row into a dict representing a country."""
         cols = row.select("td")
         return {
             "name": cols[0].select_one("a").text,

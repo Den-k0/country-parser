@@ -15,7 +15,10 @@ class Country(Base):
 
     def __repr__(self) -> str:
         """Readable string representation of the Country object."""
-        return f"Country(id={self.id}, name={self.name}, region={self.region}, population={self.population})"
+        return (
+            f"Country(id={self.id}, name={self.name},"
+            f"region={self.region}, population={self.population})"
+        )
 
     def __lt__(self, other: "Country") -> bool:
         """Compare two countries by population (for min, max functions)."""
