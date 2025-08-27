@@ -35,6 +35,7 @@ cd country-parser
 2. Change name of `.env.sample` to `.env`.
 
 ## Run
+Make sure that Docker is installed and running on your machine.
 1. Run get_data (parsing and saving data to DB):
 ```bash
 docker-compose up get_data
