@@ -1,13 +1,13 @@
 import requests
 from bs4 import BeautifulSoup
 
-from src.config import WIKI_URL
+from src.config import config
 from src.scraper.base import Scraper
 
 
 class WikiCountryScraper(Scraper):
 
-    def __init__(self, url: str = WIKI_URL):
+    def __init__(self, url: str = config.WIKI_URL):
         self.url = url
         self.headers = {
             "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "

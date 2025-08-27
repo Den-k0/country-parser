@@ -3,7 +3,7 @@ from logging.config import fileConfig
 from alembic import context
 from sqlalchemy import create_engine
 
-from src.config import POSTGRESQL_DATABASE_URL
+from src.config import config as app_config
 from src.db import Base
 from src.models import Country  # noqa: F401
 
@@ -41,7 +41,7 @@ def run_migrations_offline() -> None:
     script output.
 
     """
-    url = POSTGRESQL_DATABASE_URL
+    url = app_config.POSTGRESQL_DATABASE_URL
     context.configure(
         url=url,
         target_metadata=target_metadata,
@@ -61,7 +61,7 @@ def run_migrations_online() -> None:
     and associate a connection with the context.
 
     """
-    connectable = create_engine(str(POSTGRESQL_DATABASE_URL))
+    connectable = create_engine(str(app_config.POSTGRESQL_DATABASE_URL))
 
     with connectable.connect() as connection:
         context.configure(
