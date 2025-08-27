@@ -1,7 +1,15 @@
+x-scraper-base: &scraper-base
+  build:
+    context: .
+  env_file:
+    - .env
+  depends_on:
+    db:
+      condition: service_healthy
+
 services:
   db:
     image: postgres:17.6-alpine3.21
-    restart: always
     ports:
       - "5432:5432"
     env_file:
@@ -15,29 +23,19 @@ services:
       - db-data:$PGDATA
 
   migrate:
-    build:
-      context: .
-    env_file:
-      - .env
-    command: >
-      sh -c "poetry run alembic upgrade head"
-    depends_on:
-      db:
-        condition: service_healthy
+    <<: *scraper-base
+    command: poetry run alembic upgrade head
 
   get_data:
-    build:
-      context: .
-    command: >
-      sh -c "poetry run python -m src.scraper"
-    env_file:
-      - .env
+    <<: *scraper-base
+    command: poetry run python -m src.scraper.main fetch
     depends_on:
-      db:
-        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
 
-  # print_data:
-    # ...
+  print_data:
+    <<: *scraper-base
+    command: poetry run python -m src.scraper.main print
 
 volumes:
   db-data:
