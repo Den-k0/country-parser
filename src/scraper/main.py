@@ -5,17 +5,21 @@ from src.scraper.wiki_scraper import WikiCountryScraper
 
 
 class CountryService:
+    """Service to work with the scraper and repository."""
 
     def __init__(self, scraper: WikiCountryScraper, repo: CountryRepository):
+        """Initialize the service with a scraper and repository."""
         self.scraper = scraper
         self.repo = repo
 
     def update_countries(self):
+        """Fetch countries data via the scraper and save it to the database."""
         data = self.scraper.fetch_data()
         self.repo.save_all(data)
         print(f"Saved {len(data)} countries to DB")
 
     def print_stats(self):
+        """Print statistics by region and population of countries."""
         countries = self.repo.get_all()
         regions: dict[str, list] = {}
 

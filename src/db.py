@@ -9,7 +9,7 @@ Base = declarative_base()
 
 
 class PostgresDB:
-
+    """Class to work with PostgreSQL via SQLAlchemy."""
     def __init__(self, database_url: str):
         self.engine = create_engine(database_url)
         self.PostgresqlSessionLocal = sessionmaker(
@@ -18,6 +18,7 @@ class PostgresDB:
 
     @contextmanager
     def get_session(self) -> Session:
+        """Context manager to create and close a database session."""
         db = self.PostgresqlSessionLocal()
         try:
             yield db

@@ -3,7 +3,8 @@ from typing import Any
 
 
 class Scraper(ABC):
+    """Abstract base class for all scrapers."""
 
     @abstractmethod
     def fetch_data(self) -> list[dict[str, Any]]:
-        pass
+        """Return a list of dictionaries containing scraped data."""
